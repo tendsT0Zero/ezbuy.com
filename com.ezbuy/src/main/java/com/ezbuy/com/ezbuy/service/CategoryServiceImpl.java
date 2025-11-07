@@ -3,8 +3,12 @@ package com.ezbuy.com.ezbuy.service;
 import com.ezbuy.com.ezbuy.models.Category;
 import com.ezbuy.com.ezbuy.repositories.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.awt.print.Pageable;
 import java.util.List;
 @Service
 public class CategoryServiceImpl implements CategoryService{
@@ -14,26 +18,41 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public String createCategory(Category category) {
-        return "";
+        categoryRepository.save(category);
+        return "Category Added Successfully";
     }
 
     @Override
     public List<Category> getAllCategory(Integer pageNumber, Integer pageSize) {
-        return List.of();
+        Pageable pageDetails= PageRequest.of(pageNumber,pageSize);
     }
 
     @Override
     public Category findCategory(Long categoryId) {
-        return null;
+        Category category =categoryRepository.findById(categoryId).orElseThrow(()-> new RuntimeException("Category with Id : "+categoryId+" not found"));
+        return category;
     }
 
     @Override
     public String updateCategory(Long categoryId, Category category) {
-        return "";
+        Category existingCategory=categoryRepository.getReferenceById(categoryId);
+        if(existingCategory!=null){
+            existingCategory.setCategoryName(category.getCategoryName());
+            categoryRepository.save(existingCategory);
+            return "Succesfully Updated."
+        }
+        else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Category with provided id does not exist.");
+        }
     }
 
     @Override
     public String deleteCategory(Long categoryId) {
-        return "";
+        Category existingCategory=categoryRepository.getReferenceById(categoryId);
+        if(existingCategory==null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Category Does not exist.");
+        }
+        categoryRepository.delete(existingCategory);
+        return "Category deleted successfully";
     }
 }
