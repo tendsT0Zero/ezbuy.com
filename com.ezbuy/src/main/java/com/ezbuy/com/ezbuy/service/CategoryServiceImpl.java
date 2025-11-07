@@ -1,11 +1,17 @@
 package com.ezbuy.com.ezbuy.service;
 
 import com.ezbuy.com.ezbuy.models.Category;
+import com.ezbuy.com.ezbuy.repositories.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 @Service
 public class CategoryServiceImpl implements CategoryService{
+
+    @Autowired
+    CategoryRepository categoryRepository;
+
     @Override
     public String createCategory(Category category) {
         return "";
