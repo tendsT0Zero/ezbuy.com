@@ -3,6 +3,7 @@ package com.ezbuy.com.ezbuy.service;
 import com.ezbuy.com.ezbuy.models.Category;
 import com.ezbuy.com.ezbuy.repositories.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,10 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public List<Category> getAllCategory(Integer pageNumber, Integer pageSize) {
-        Pageable pageDetails= PageRequest.of(pageNumber,pageSize);
+        Pageable pageDetails= (Pageable) PageRequest.of(pageNumber,pageSize);
+        Page<Category> categoryPage=categoryRepository.findAll((org.springframework.data.domain.Pageable) pageDetails);
+
+
     }
 
     @Override
