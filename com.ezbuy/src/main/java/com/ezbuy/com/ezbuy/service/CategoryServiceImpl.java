@@ -44,7 +44,7 @@ public class CategoryServiceImpl implements CategoryService{
         if(existingCategory!=null){
             existingCategory.setCategoryName(category.getCategoryName());
             categoryRepository.save(existingCategory);
-            return "Succesfully Updated."
+            return "Succesfully Updated.";
         }
         else {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Category with provided id does not exist.");
