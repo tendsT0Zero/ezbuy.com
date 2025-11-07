@@ -28,7 +28,8 @@ public class CategoryServiceImpl implements CategoryService{
         Pageable pageDetails= (Pageable) PageRequest.of(pageNumber,pageSize);
         Page<Category> categoryPage=categoryRepository.findAll((org.springframework.data.domain.Pageable) pageDetails);
 
-
+        List<Category> categories=categoryPage.getContent();
+        return categories;
     }
 
     @Override
