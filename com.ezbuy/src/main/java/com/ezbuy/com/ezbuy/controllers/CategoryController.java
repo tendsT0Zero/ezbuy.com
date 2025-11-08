@@ -7,6 +7,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class CategoryController {
     @Autowired
@@ -20,5 +22,16 @@ public class CategoryController {
     public CategoryDTO find(@PathVariable Long categoryId){
         Category category= categoryService.findCategory(categoryId);
         return new CategoryDTO(category.getCategoryId(),category.getCategoryName());
+    }
+    @GetMapping("api/public/cartegory/categories")
+    public List<CategoryDTO> GetAllCategories(
+            @RequestParam(name="pageNumber",required = false) Integer pageNumber,
+            @RequestParam(name="pageSize",required = false) Integer pageSize
+    ){
+        List<Category> categories= categoryService.getAllCategory(pageNumber,pageSize);
+        return categories.stream()
+                .map(category->new CategoryDTO(category.getCategoryId(),category.getCategoryName()))
+                .toList();
+
     }
 }
