@@ -41,7 +41,7 @@ public class CategoryController {
     }
 
     @PostMapping("api/admin/category/update/{categoryId}")
-    public String Update(@PathVariable Long categoryId,@RequestBody Category category){
+    public String Update(@PathVariable Long categoryId,@Valid @RequestBody Category category){
         return categoryService.updateCategory(categoryId,category);
     }
 }
