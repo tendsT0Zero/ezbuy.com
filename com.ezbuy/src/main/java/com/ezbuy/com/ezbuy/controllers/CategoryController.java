@@ -34,4 +34,14 @@ public class CategoryController {
                 .toList();
 
     }
+
+    @PostMapping("/api/admin/category/delete/{categoryId")
+    public String Delete(@PathVariable Long categoryId){
+        return categoryService.deleteCategory(categoryId);
+    }
+
+    @PostMapping("api/admin/category/update/{categoryId}")
+    public String Update(@PathVariable Long categoryId,@RequestBody Category category){
+        return categoryService.updateCategory(categoryId,category);
+    }
 }
