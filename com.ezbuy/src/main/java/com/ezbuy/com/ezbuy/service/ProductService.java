@@ -8,4 +8,6 @@ public interface ProductService {
     ProductDTO addProduct(Long categoryId, Product product);
 
     ProductResponse getAllProducts(Integer pageNumber, Integer pageSize);
+
+    ProductResponse getProductsByCategory(Long categoryId, Integer pageNumber, Integer pageSize);
 }

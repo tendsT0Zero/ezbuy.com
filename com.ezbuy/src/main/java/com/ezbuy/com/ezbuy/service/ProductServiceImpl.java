@@ -72,4 +72,30 @@ public class ProductServiceImpl implements ProductService{
         productResponse.setProductDTOS(productDTOS);
         return productResponse;
     }
+
+    @Override
+    public ProductResponse getProductsByCategory(Long categoryId, Integer pageNumber, Integer pageSize) {
+        Category category =categoryRepository.findById(categoryId).orElseThrow(
+                ()->new ResourceNotFoundException("Category","CategoryId",categoryId)
+        );
+
+        Pageable pageDetails =PageRequest.of(pageNumber,pageSize);
+        Page<Product> productPage=productRepository.findProductByCategory(pageDetails,category);
+        List<Product> productList=productPage.getContent();
+
+        List<ProductDTO> productDTOS=productList.stream().map(product ->
+                    new ProductDTO(
+                            product.getProductId(),
+                            product.getProductName(),
+                            product.getImage(),
+                            product.getQuantity(),
+                            product.getPrice(),
+                            product.getDiscount(),
+                            product.getSpecialPrice()
+                    )
+                ).collect(Collectors.toList());
+        ProductResponse productResponse=new ProductResponse(productDTOS);
+
+        return productResponse;
+    }
 }
