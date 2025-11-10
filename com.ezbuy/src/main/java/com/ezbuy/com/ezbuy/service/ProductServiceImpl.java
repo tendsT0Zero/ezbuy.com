@@ -4,11 +4,18 @@ import com.ezbuy.com.ezbuy.exceptions.ResourceNotFoundException;
 import com.ezbuy.com.ezbuy.models.Category;
 import com.ezbuy.com.ezbuy.models.Product;
 import com.ezbuy.com.ezbuy.payLoads.ProductDTO;
+import com.ezbuy.com.ezbuy.payLoads.ProductResponse;
 import com.ezbuy.com.ezbuy.repositories.CategoryRepository;
 import com.ezbuy.com.ezbuy.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.Mapping;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService{
@@ -42,5 +49,27 @@ public class ProductServiceImpl implements ProductService{
 
 
         return productDTO;
+    }
+
+    @Override
+    public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize) {
+        Pageable pageDetails = PageRequest.of(pageNumber,pageSize);
+        Page<Product> productPage =productRepository.findAll(pageDetails);
+        List<Product> productList=productPage.getContent();
+        List<ProductDTO> productDTOS=productList.stream().map(product ->
+            new ProductDTO(
+                    product.getProductId(),
+                    product.getProductName(),
+                    product.getImage(),
+                    product.getQuantity(),
+                    product.getPrice(),
+                    product.getDiscount(),
+                    product.getSpecialPrice()
+            )
+        ).collect(Collectors.toList());
+
+        ProductResponse productResponse=new ProductResponse();
+        productResponse.setProductDTOS(productDTOS);
+        return productResponse;
     }
 }
