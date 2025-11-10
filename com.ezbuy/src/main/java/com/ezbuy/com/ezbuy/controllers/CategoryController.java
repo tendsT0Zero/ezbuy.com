@@ -25,8 +25,8 @@ public class CategoryController {
     }
     @GetMapping("api/public/cartegory/categories")
     public List<CategoryDTO> GetAllCategories(
-            @RequestParam(name="pageNumber",required = false) Integer pageNumber,
-            @RequestParam(name="pageSize",required = false) Integer pageSize
+            @RequestParam(name="pageNumber",required = false,defaultValue = "0") Integer pageNumber,
+            @RequestParam(name="pageSize",required = false,defaultValue = "50") Integer pageSize
     ){
         List<Category> categories= categoryService.getAllCategory(pageNumber,pageSize);
         return categories.stream()
@@ -35,7 +35,7 @@ public class CategoryController {
 
     }
 
-    @PostMapping("/api/admin/category/delete/{categoryId")
+    @PostMapping("/api/admin/category/delete/{categoryId}")
     public String Delete(@PathVariable Long categoryId){
         return categoryService.deleteCategory(categoryId);
     }
