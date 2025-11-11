@@ -44,7 +44,7 @@ public class ProductController {
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
     }
 
-    @GetMapping("/product/keyword/{keyword}")
+    @GetMapping("/public/product/keyword/{keyword}")
     public ResponseEntity<ProductResponse> GetProductByKeyword(
             @PathVariable String keyword,
             @RequestParam (name = "pageNumber",defaultValue = "0",required = false) Integer pageNumber,
