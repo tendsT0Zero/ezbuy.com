@@ -15,4 +15,6 @@ public interface ProductService {
     ProductResponse getProductsByKeyword(String keyword, Integer pageNumber, Integer pageSize);
 
     ProductDTO updateProduct(Long productId, Product product);
+
+    ProductDTO deleteProduct(Long productId);
 }

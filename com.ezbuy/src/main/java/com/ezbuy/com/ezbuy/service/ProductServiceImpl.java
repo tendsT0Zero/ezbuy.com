@@ -150,4 +150,22 @@ public class ProductServiceImpl implements ProductService{
 
         return updatedProduct;
     }
+
+    @Override
+    public ProductDTO deleteProduct(Long productId) {
+        Product existingProduct = productRepository.findById(productId).orElseThrow(
+                ()->new ResourceNotFoundException("Product","productId",productId)
+        );
+        productRepository.delete(existingProduct);
+        ProductDTO deletedProduct= new ProductDTO(
+                existingProduct.getProductId(),
+                existingProduct.getProductName(),
+                existingProduct.getImage(),
+                existingProduct.getQuantity(),
+                existingProduct.getPrice(),
+                existingProduct.getDiscount(),
+                existingProduct.getSpecialPrice()
+        );
+        return deletedProduct;
+    }
 }
