@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.Mapping;
 
@@ -120,5 +121,33 @@ public class ProductServiceImpl implements ProductService{
         ProductResponse productResponse=new ProductResponse(productDTOS);
 
         return productResponse;
+    }
+
+    @Override
+    public ProductDTO updateProduct(Long productId, Product product) {
+        Product existingProduct = productRepository.findById(productId).orElseThrow(
+                ()->new ResourceNotFoundException("Product","productId",productId)
+        );
+
+        existingProduct.setProductName(product.getProductName());
+        existingProduct.setDescription(product.getDescription());
+        existingProduct.setDiscount(product.getDiscount());
+        existingProduct.setImage(product.getImage());
+        existingProduct.setPrice(product.getPrice());
+        existingProduct.setQuantity(product.getQuantity());
+
+
+        productRepository.save(existingProduct);
+        ProductDTO updatedProduct= new ProductDTO(
+                existingProduct.getProductId(),
+                existingProduct.getProductName(),
+                existingProduct.getImage(),
+                existingProduct.getQuantity(),
+                existingProduct.getPrice(),
+                existingProduct.getDiscount(),
+                existingProduct.getSpecialPrice()
+        );
+
+        return updatedProduct;
     }
 }

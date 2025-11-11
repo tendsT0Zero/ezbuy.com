@@ -53,4 +53,13 @@ public class ProductController {
         ProductResponse productResponse=productService.getProductsByKeyword(keyword,pageNumber,pageSize);
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
     }
+
+    @PutMapping("/admin/edit/product/{productId}")
+    public ResponseEntity<ProductDTO> Update(
+            @PathVariable Long productId,
+            @RequestBody Product product
+    ){
+        ProductDTO updatedProductDTO = productService.updateProduct(productId,product);
+        return new ResponseEntity(updatedProductDTO, HttpStatus.OK);
+    }
 }
