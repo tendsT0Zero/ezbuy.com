@@ -98,4 +98,27 @@ public class ProductServiceImpl implements ProductService{
 
         return productResponse;
     }
+
+    @Override
+    public ProductResponse getProductsByKeyword(String keyword, Integer pageNumber, Integer pageSize) {
+
+        Pageable pageDetails =PageRequest.of(pageNumber,pageSize);
+        Page<Product> productPage=productRepository.findByProductNameLikeIgnoreCase("%"+keyword+"%",pageDetails);
+        List<Product> productList=productPage.getContent();
+
+        List<ProductDTO> productDTOS=productList.stream().map(product ->
+                new ProductDTO(
+                        product.getProductId(),
+                        product.getProductName(),
+                        product.getImage(),
+                        product.getQuantity(),
+                        product.getPrice(),
+                        product.getDiscount(),
+                        product.getSpecialPrice()
+                )
+        ).collect(Collectors.toList());
+        ProductResponse productResponse=new ProductResponse(productDTOS);
+
+        return productResponse;
+    }
 }

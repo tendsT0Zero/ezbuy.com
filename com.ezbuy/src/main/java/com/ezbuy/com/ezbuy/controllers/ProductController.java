@@ -43,4 +43,14 @@ public class ProductController {
         ProductResponse productResponse=productService.getProductsByCategory(categoryId,pageNumber,pageSize);
         return new ResponseEntity<>(productResponse,HttpStatus.OK);
     }
+
+    @GetMapping("/product/keyword/{keyword}")
+    public ResponseEntity<ProductResponse> GetProductByKeyword(
+            @PathVariable String keyword,
+            @RequestParam (name = "pageNumber",defaultValue = "0",required = false) Integer pageNumber,
+            @RequestParam (name="pageSize",defaultValue = "50",required = false) Integer pageSize
+    ){
+        ProductResponse productResponse=productService.getProductsByKeyword(keyword,pageNumber,pageSize);
+        return new ResponseEntity<>(productResponse,HttpStatus.OK);
+    }
 }

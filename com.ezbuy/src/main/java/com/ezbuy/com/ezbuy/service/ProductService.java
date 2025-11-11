@@ -10,4 +10,6 @@ public interface ProductService {
     ProductResponse getAllProducts(Integer pageNumber, Integer pageSize);
 
     ProductResponse getProductsByCategory(Long categoryId, Integer pageNumber, Integer pageSize);
+
+    ProductResponse getProductsByKeyword(String keyword, Integer pageNumber, Integer pageSize);
 }
